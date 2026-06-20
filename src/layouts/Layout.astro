@@ -1,0 +1,330 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  currentPath?: string;
+}
+
+const { 
+  title, 
+  description = "Portfolio of D M Keshika Sathsara Dulanjith, an Electrical & Information Engineering student specializing in Quantum Computing and Optimization.", 
+  ogImage = "/og-image.png",
+  currentPath = "" 
+} = Astro.props;
+
+const cleanPath = currentPath.replace(/\/$/, "");
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Basics -->
+    <title>{title} | D M Keshika Sathsara Dulanjith</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    
+    <!-- OpenGraph / Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={`${title} | D M Keshika Sathsara Dulanjith`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="Keshika Dulanjith Portfolio" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | D M Keshika Sathsara Dulanjith`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- MathJax for rendering equations in Markdown -->
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+  </head>
+  <body>
+    <!-- Top navigation bar -->
+    <header>
+      <div class="container nav-container">
+        <nav>
+          <a href="/" class="logo">
+            KESHIKA<span>.q</span>
+          </a>
+          <ul class="nav-links">
+            <li>
+              <a href="/" class={cleanPath === "" ? "active" : ""}>Home</a>
+            </li>
+            <li>
+              <a href="/projects" class={cleanPath === "/projects" || cleanPath.startsWith("/blog") ? "active" : ""}>Projects</a>
+            </li>
+            <li>
+              <a href="/#about" class={cleanPath === "/#about" ? "active" : ""}>About</a>
+            </li>
+            <li>
+              <a href="/#skills" class={cleanPath === "/#skills" ? "active" : ""}>Skills</a>
+            </li>
+            <li>
+              <a href="/#contact" class={cleanPath === "/#contact" ? "active" : ""}>Contact</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Star-trail canvas layer -->
+    <canvas id="star-trail-canvas"></canvas>
+
+    <!-- Background Celestial Objects -->
+    <!-- Planet 1: Ringed planet (top-right) -->
+    <div class="celestial-obj planet-1">
+      <svg width="140" height="140" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="70" cy="70" r="30" stroke="rgba(16,185,129,0.6)" stroke-width="1.5" fill="rgba(16,185,129,0.03)"/>
+        <ellipse cx="70" cy="70" rx="60" ry="14" stroke="rgba(6,182,212,0.4)" stroke-width="1" transform="rotate(-20 70 70)"/>
+        <ellipse cx="70" cy="70" rx="50" ry="10" stroke="rgba(6,182,212,0.2)" stroke-width="0.5" transform="rotate(-20 70 70)"/>
+        <circle cx="55" cy="60" r="3" fill="rgba(255,255,255,0.15)"/>
+        <circle cx="80" cy="65" r="2" fill="rgba(255,255,255,0.1)"/>
+      </svg>
+    </div>
+
+    <!-- Planet 2: Atom/qubit orbital (bottom-left) -->
+    <div class="celestial-obj planet-2">
+      <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="6" fill="rgba(139,92,246,0.3)" stroke="rgba(139,92,246,0.5)" stroke-width="1"/>
+        <ellipse cx="60" cy="60" rx="40" ry="15" stroke="rgba(139,92,246,0.25)" stroke-width="1" fill="none"/>
+        <ellipse cx="60" cy="60" rx="40" ry="15" stroke="rgba(16,185,129,0.2)" stroke-width="1" fill="none" transform="rotate(60 60 60)"/>
+        <ellipse cx="60" cy="60" rx="40" ry="15" stroke="rgba(6,182,212,0.2)" stroke-width="1" fill="none" transform="rotate(120 60 60)"/>
+        <circle cx="100" cy="60" r="3" fill="rgba(16,185,129,0.3)"/>
+        <circle cx="40" cy="47" r="2.5" fill="rgba(6,182,212,0.3)"/>
+        <circle cx="75" cy="82" r="2" fill="rgba(139,92,246,0.3)"/>
+      </svg>
+    </div>
+
+    <!-- Nebula 1: Diffuse glow cluster (mid-right) -->
+    <div class="celestial-obj nebula-1">
+      <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="60" fill="url(#nebulaGrad)" opacity="0.5"/>
+        <circle cx="80" cy="85" r="25" fill="rgba(16,185,129,0.08)"/>
+        <circle cx="120" cy="110" r="20" fill="rgba(6,182,212,0.06)"/>
+        <circle cx="90" cy="120" r="15" fill="rgba(139,92,246,0.05)"/>
+        <defs>
+          <radialGradient id="nebulaGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(16,185,129,0.12)"/>
+            <stop offset="50%" stop-color="rgba(6,182,212,0.06)"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Main content slot -->
+    <main style="position: relative; z-index: 2;">
+      <slot />
+    </main>
+
+    <!-- Site-wide Footer -->
+    <footer class="footer" id="contact">
+      <div class="container footer-content">
+        <div>
+          <span class="label-mono">Connect & Collaborate</span>
+          <h3 style="margin-bottom: 0.5rem; font-size: 1.75rem;">Get in Touch</h3>
+          <p style="max-width: 500px; margin: 0 auto 1.5rem auto;">
+            I am actively seeking internships in quantum software engineering and quantum computing. Let's discuss research or engineering opportunities.
+          </p>
+        </div>
+
+        <div class="social-links">
+          <a 
+            href="mailto:keshikaee@gmail.com" 
+            class="social-icon" 
+            title="Email"
+            aria-label="Email"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          </a>
+          <a 
+            href="https://github.com/keshikaee" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="social-icon" 
+            title="GitHub"
+            aria-label="GitHub"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          </a>
+          <a 
+            href="https://www.linkedin.com/in/keshika-s-dulanjith/" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="social-icon" 
+            title="LinkedIn"
+            aria-label="LinkedIn"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+        </div>
+
+        <div class="footer-text">
+          <p style="margin: 0;">&copy; {new Date().getFullYear()} D M Keshika Sathsara Dulanjith. All Rights Reserved.</p>
+          <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem;">Built with Astro &amp; CSS Variables</p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // ===== 1. STAR-TRAIL PARTICLE SYSTEM =====
+      (function() {
+        const canvas = document.getElementById('star-trail-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let mouseX = -100, mouseY = -100;
+        let particles = [];
+        let animId;
+        const MAX_PARTICLES = 80;
+        
+        // Star color palette
+        const COLORS = [
+          'rgba(16, 185, 129, ',   // emerald
+          'rgba(6, 182, 212, ',    // cyan
+          'rgba(139, 92, 246, ',   // violet
+          'rgba(255, 255, 255, ',  // white
+          'rgba(52, 211, 153, ',   // light emerald
+          'rgba(255, 255, 255, ',  // white (double weight)
+        ];
+
+        function resize() {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        }
+
+        function createParticle(x, y) {
+          const color = COLORS[Math.floor(Math.random() * COLORS.length)];
+          const size = Math.random() * 2.5 + 0.5;
+          const speedX = (Math.random() - 0.5) * 1.2;
+          const speedY = (Math.random() - 0.5) * 1.2;
+          return {
+            x, y,
+            size,
+            speedX, speedY,
+            color,
+            life: 1.0,
+            decay: Math.random() * 0.015 + 0.008,
+            isStar: Math.random() > 0.6, // some particles rendered as cross-stars
+          };
+        }
+
+        function drawStar(p) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.globalAlpha = p.life;
+          
+          if (p.isStar) {
+            // 4-point cross star
+            const armLen = p.size * 2.5;
+            ctx.strokeStyle = p.color + (p.life * 0.8) + ')';
+            ctx.lineWidth = 0.5;
+            ctx.beginPath();
+            ctx.moveTo(-armLen, 0);
+            ctx.lineTo(armLen, 0);
+            ctx.moveTo(0, -armLen);
+            ctx.lineTo(0, armLen);
+            ctx.stroke();
+            // Center dot
+            ctx.fillStyle = p.color + p.life + ')';
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.6, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Simple glowing dot
+            ctx.fillStyle = p.color + p.life + ')';
+            ctx.shadowColor = p.color + (p.life * 0.5) + ')';
+            ctx.shadowBlur = p.size * 4;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          
+          ctx.restore();
+        }
+
+        function animate() {
+          ctx.clearRect(0, 0, width, height);
+          
+          // Spawn new particles at mouse position
+          if (mouseX > 0 && mouseY > 0) {
+            for (let i = 0; i < 3; i++) {
+              if (particles.length < MAX_PARTICLES) {
+                particles.push(createParticle(
+                  mouseX + (Math.random() - 0.5) * 8,
+                  mouseY + (Math.random() - 0.5) * 8
+                ));
+              }
+            }
+          }
+          
+          // Update and draw particles
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.speedX;
+            p.y += p.speedY;
+            p.speedX *= 0.98;  // friction
+            p.speedY *= 0.98;
+            p.speedY += 0.01;  // tiny gravity drift
+            p.life -= p.decay;
+            
+            if (p.life <= 0) {
+              particles.splice(i, 1);
+              continue;
+            }
+            
+            drawStar(p);
+          }
+          
+          animId = requestAnimationFrame(animate);
+        }
+
+        // Event listeners
+        window.addEventListener('resize', resize);
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+        });
+        window.addEventListener('mouseleave', () => {
+          mouseX = -100;
+          mouseY = -100;
+        });
+
+        resize();
+        animate();
+      })();
+
+      // ===== 2. SCROLL REVEAL OBSERVER =====
+      document.addEventListener('DOMContentLoaded', () => {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+            }
+          });
+        }, {
+          threshold: 0.08,
+          rootMargin: "0px 0px -50px 0px"
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        revealElements.forEach((el) => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .nav-container {
+    padding: 0 1.5rem;
+  }
+</style>

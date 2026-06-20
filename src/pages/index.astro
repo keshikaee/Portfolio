@@ -1,0 +1,636 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const featuredProjects = await getCollection('projects', ({ data }) => {
+  return data.featured === true;
+});
+
+// Sort by order field
+featuredProjects.sort((a, b) => (a.data.order || 99) - (b.data.order || 99));
+
+// Skills categorized
+const skills = {
+  quantum: [
+    { name: "Qiskit", level: "Active" },
+    { name: "IBM Quantum Simulator", level: "Active" },
+    { name: "Quantum Algorithms", level: "Active" },
+    { name: "Bloch Sphere Modeling", level: "Active" },
+    { name: "Superdense Coding / Bell States", level: "Active" }
+  ],
+  languages: [
+    { name: "Python", level: "Advanced" },
+    { name: "C", level: "Advanced" },
+    { name: "C++", level: "Intermediate" },
+    { name: "Java", level: "Intermediate" },
+    { name: "MATLAB", level: "Intermediate" }
+  ],
+  classicalTools: [
+    { name: "Google OR-Tools", level: "Advanced" },
+    { name: "Spring Boot", level: "Intermediate" },
+    { name: "Angular", level: "Intermediate" },
+    { name: "MySQL", level: "Advanced" },
+    { name: "Git & Version Control", level: "Advanced" }
+  ],
+  hardwareTools: [
+    { name: "FPGA", level: "Intermediate" },
+    { name: "KiCad", level: "Intermediate" },
+    { name: "LTspice", level: "Advanced" },
+    { name: "Proteus", level: "Advanced" },
+    { name: "Verilog / HDL", level: "Intermediate" }
+  ],
+  mathStrength: [
+    { name: "Linear Algebra", level: "Strength" },
+    { name: "Complex Analysis", level: "Strength" },
+    { name: "Probability & Statistics", level: "Strength" },
+    { name: "Mathematical Transforms", level: "Strength" },
+    { name: "Discrete Mathematics", level: "Strength" },
+    { name: "Numerical Methods", level: "Strength" }
+  ]
+};
+---
+
+<Layout title="Home" currentPath="/">
+  <!-- Hero Section -->
+  <section class="section hero-section reveal">
+    <div class="container hero-container">
+      <div class="hero-flex">
+        <!-- Hero Text -->
+        <div class="hero-text-align" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; flex: 1.2;">
+          <span class="label-mono">Hi, I am</span>
+          <h1 style="margin-bottom: 0.5rem; margin-top: 0.5rem;">Keshika Sathsara</h1>
+          
+          <div class="headline-container" style="border-left: 2px solid var(--primary); padding-left: 1.25rem; margin-bottom: 2rem;">
+            <p class="hero-subtitle" style="font-size: 1.25rem; font-family: var(--font-mono); color: var(--cyan); margin-bottom: 0; font-weight: 600;">
+              Electrical and Information Engineer (UG)
+            </p>
+          </div>
+        </div>
+
+        <!-- Restructured Right Side: Profile photo & social links & resume button -->
+        <div class="hero-visual" style="display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0.8; position: relative;">
+          <div class="hero-visual-restructured" style="display: flex; flex-direction: column; align-items: center; gap: 1.25rem; width: 280px; margin: 0 auto;">
+            <!-- Profile image container with technical circular border -->
+            <div class="photo-frame-circular-wrapper">
+              <div class="photo-frame-circular">
+                <img src="/Profile_Photo.jpeg" alt="Keshika Sathsara" class="profile-img-circular" />
+              </div>
+            </div>
+
+            <!-- Social Links Row -->
+            <div class="social-row">
+              <a 
+                href="https://www.linkedin.com/in/keshika-s-dulanjith/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="social-btn" 
+                title="LinkedIn"
+                aria-label="LinkedIn"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+              <a 
+                href="#" 
+                class="social-btn" 
+                title="YouTube"
+                aria-label="YouTube"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+              </a>
+              <a 
+                href="https://github.com/keshikaee" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="social-btn" 
+                title="GitHub"
+                aria-label="GitHub"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              </a>
+            </div>
+
+            <!-- Resume Button -->
+            <a href="/resume.pdf" target="_blank" class="btn btn-primary full-width-btn">
+              Download my Resume
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7,10 12,15 17,10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Bio Section -->
+  <section class="section reveal" id="about" style="border-top: 1px solid var(--border); background-color: rgba(11, 14, 30, 0.3);">
+    <div class="container">
+      <div style="max-width: 800px; margin: 0 auto;">
+        <span class="label-mono" style="display: block; text-align: center; margin-bottom: 0.5rem;">Profile Details // Executive Summary</span>
+        <h2 style="margin-bottom: 2rem; text-align: center;">Who am I</h2>
+        <p style="font-size: 1.15rem; color: var(--text-primary); line-height: 1.8; text-align: justify; margin: 0;">
+          I am a University of Ruhuna undergraduate student in Electrical and Information Engineering, deeply interested in Quantum Computing and innovative computing technologies. My academic background has provided me with a solid foundation in mathematics, programming, and engineering problem solving. I am an enthusiastic and independent learner who delights in investigating new ideas and fitting into tough settings. By undertaking technical initiatives and gaining leadership opportunities, I have cultivated robust analytical, collaborative, and communicative abilities. I am enthusiastic about contributing to the realm of Quantum Computing and simultaneously enhancing my expertise and research background in Quantum Software Engineering.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Academic Background Section -->
+  <section class="section reveal" id="academic" style="border-top: 1px solid var(--border); background-color: rgba(7, 9, 19, 0.2);">
+    <div class="container">
+      <span class="label-mono">Education &amp; Qualifications // Academic Record</span>
+      <h2 style="margin-bottom: 2rem;">Academic Background</h2>
+      
+      <div class="grid-2" style="align-items: start;">
+        <!-- Left Card: Degree Details -->
+        <div class="card float-1" style="background: rgba(16, 20, 38, 0.4); border-color: rgba(91, 141, 239, 0.15); display: flex; flex-direction: column; gap: 1.25rem;">
+          <h3 style="color: var(--primary); font-family: var(--font-mono); font-size: 1.1rem; margin-bottom: 0.5rem;">[DEGREE_DOSSIER]</h3>
+          
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Institution</span>
+            <span style="font-weight: 600; font-size: 1.1rem; color: var(--text-primary);">University of Ruhuna, Faculty of Engineering</span>
+          </div>
+          
+          <div>
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Program</span>
+            <span style="font-weight: 600; font-size: 1.1rem; color: var(--text-primary);">Electrical and Information Engineering (UG)</span>
+          </div>
+
+          <div style="display: flex; gap: 2rem;">
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Current CGPA</span>
+              <span style="font-weight: 700; font-size: 1.35rem; color: var(--cyan);">3.61</span>
+            </div>
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">Timeline</span>
+              <span style="font-weight: 600; font-size: 1.1rem; color: var(--text-primary);">Expected Graduation 2027</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Card: Coursework Tag Group -->
+        <div class="card float-2" style="background: rgba(16, 20, 38, 0.4); border-color: rgba(91, 141, 239, 0.15);">
+          <h3 style="color: var(--primary); font-family: var(--font-mono); font-size: 1.1rem; margin-bottom: 1.25rem;">[CORE_COURSEWORK]</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            <span class="course-chip">Mathematical Modelling</span>
+            <span class="course-chip">Information Security</span>
+            <span class="course-chip">Data Structures &amp; Algorithms</span>
+            <span class="course-chip">Signals &amp; Systems</span>
+            <span class="course-chip">Computer Architecture &amp; OS</span>
+            <span class="course-chip">Hardware Description Language</span>
+            <span class="course-chip">Computer Networks</span>
+            <span class="course-chip">Linear Algebra and Differential Equations</span>
+            <span class="course-chip">Numerical Methods</span>
+            <span class="course-chip">Complex Analysis &amp; Mathematical Transforms</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects Section -->
+  <section class="section reveal" id="projects">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+        <div>
+          <span class="label-mono">Engineering Proof of Concepts // Selected Works</span>
+          <h2>Featured Projects</h2>
+        </div>
+        <a href="/projects" class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.5rem 1rem;">
+          All Projects
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12,5 19,12 12,19"></polyline></svg>
+        </a>
+      </div>
+
+      <div class="grid-2">
+        {featuredProjects.map((project) => (
+          <div class="card project-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
+                <span class="project-category">{project.data.category}</span>
+                <span class="project-timeframe">{project.data.timeframe}</span>
+              </div>
+              <h3 style="margin-bottom: 0.5rem; font-size: 1.4rem;">{project.data.title}</h3>
+              <p class="project-tagline" style="font-style: italic; font-size: 0.9rem; color: var(--cyan); margin-bottom: 0.75rem;">
+                {project.data.tagline}
+              </p>
+              {project.data.summary && (
+                <p class="project-summary" style="font-size: 0.95rem; margin-bottom: 1.25rem;">
+                  {project.data.summary}
+                </p>
+              )}
+              
+              {project.data.keyResults && (
+                <div style="margin-bottom: 1.25rem;">
+                  <span class="label-mono" style="font-size: 0.65rem; color: var(--text-secondary);">Key Achievements / Scope:</span>
+                  <ul class="project-results-list">
+                    {project.data.keyResults.map((res) => (
+                      <li style="font-size: 0.85rem; margin-bottom: 0.25rem; color: var(--text-primary);">{res}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            <div>
+              <div class="tech-chips" style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem;">
+                {project.data.tech.map((t) => (
+                  <span class="tech-chip">{t}</span>
+                ))}
+              </div>
+              
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 1rem;">
+                <span class="project-role" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+                  Role: {project.data.role}
+                </span>
+                <a href={`/blog/${project.id}`} class="project-link" style="font-size: 0.9rem; display: flex; align-items: center; gap: 0.25rem; font-weight: 600;">
+                  Read Write-up
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12,5 19,12 12,19"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Leadership Section -->
+  <section class="section reveal" id="leadership" style="border-top: 1px solid var(--border); background-color: rgba(11, 14, 30, 0.2);">
+    <div class="container">
+      <span class="label-mono">Team Management // Project Execution</span>
+      <h2 style="margin-bottom: 2rem;">Leadership Experience</h2>
+      <div class="grid-2">
+        <div class="card leadership-card float-1" style="border-left: 3px solid var(--primary);">
+          <span class="label-mono" style="font-size: 0.65rem;">SEDS Rocketry Division</span>
+          <h3 style="margin-top: 0.25rem; margin-bottom: 0.5rem; font-size: 1.2rem;">Head</h3>
+          <p style="font-size: 0.95rem; margin-bottom: 0; color: var(--text-secondary);">
+            Details coming soon.
+          </p>
+        </div>
+        <div class="card leadership-card float-2" style="border-left: 3px solid var(--violet);">
+          <span class="label-mono" style="font-size: 0.65rem;">RocketFest 2025</span>
+          <h3 style="margin-top: 0.25rem; margin-bottom: 0.5rem; font-size: 1.2rem;">Technical Team Lead</h3>
+          <p style="font-size: 0.95rem; margin-bottom: 0; color: var(--text-secondary);">
+            Details coming soon.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section reveal" id="skills" style="border-top: 1px solid var(--border); background-color: rgba(7, 9, 19, 0.4);">
+    <div class="container">
+      <span class="label-mono">Technical Inventory // Competency Matrix</span>
+      <h2 style="margin-bottom: 2.5rem;">Skills &amp; Strengths</h2>
+
+      <div class="skills-grid" style="display: flex; flex-direction: column; gap: 2rem;">
+        
+        <!-- Row 1: Primary Targets -->
+        <div class="grid-2">
+          <!-- Quantum SDKs -->
+          <div class="card skill-card float-1" style="border-color: rgba(139, 92, 246, 0.25); background: linear-gradient(180deg, rgba(16, 20, 38, 0.6) 0%, rgba(139, 92, 246, 0.03) 100%);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <h3 style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--violet); display: flex; align-items: center; gap: 0.5rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line></svg>
+                Quantum SDKs &amp; Frameworks
+              </h3>
+              <span class="label-mono" style="font-size: 0.65rem; color: var(--violet); border: 1px solid rgba(139, 92, 246, 0.3); padding: 0.1rem 0.4rem; border-radius: 4px;">Primary Focus</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+              {skills.quantum.map((s) => (
+                <div class="skill-pill-interactive">
+                  <span class="skill-name">{s.name}</span>
+                  <span class="skill-dot quantum-dot"></span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Mathematics Strength -->
+          <div class="card skill-card float-2" style="border-color: rgba(34, 211, 238, 0.2); background: linear-gradient(180deg, rgba(16, 20, 38, 0.6) 0%, rgba(34, 211, 238, 0.03) 100%);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+              <h3 style="font-family: var(--font-mono); font-size: 1.1rem; color: var(--cyan); display: flex; align-items: center; gap: 0.5rem;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                Math &amp; Theoretical Strengths
+              </h3>
+              <span class="label-mono" style="font-size: 0.65rem; color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.3); padding: 0.1rem 0.4rem; border-radius: 4px;">Foundations</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+              {skills.mathStrength.map((s) => (
+                <div class="skill-pill-interactive">
+                  <span class="skill-name">{s.name}</span>
+                  <span class="skill-dot math-dot"></span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Secondary / Classical Tools & Languages -->
+        <div class="grid-3">
+          <!-- Programming Languages -->
+          <div class="card skill-card">
+            <h3 style="font-family: var(--font-mono); font-size: 1rem; color: var(--primary); margin-bottom: 1.25rem;">
+              Programming Languages
+            </h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              {skills.languages.map((s) => (
+                <span class="skill-tag">{s.name}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Classical Software Tools -->
+          <div class="card skill-card">
+            <h3 style="font-family: var(--font-mono); font-size: 1rem; color: var(--primary); margin-bottom: 1.25rem;">
+              Software Tools &amp; Dev
+            </h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              {skills.classicalTools.map((s) => (
+                <span class="skill-tag">{s.name}</span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Hardware & Embedded -->
+          <div class="card skill-card">
+            <h3 style="font-family: var(--font-mono); font-size: 1rem; color: var(--primary); margin-bottom: 1.25rem;">
+              Hardware &amp; Embedded
+            </h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              {skills.hardwareTools.map((s) => (
+                <span class="skill-tag">{s.name}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Hero Styles */
+  .hero-section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+  
+  .hero-flex {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+  }
+  
+  .headline-container {
+    margin-bottom: 1.25rem;
+    border-left: 2px solid var(--border);
+    padding-left: 1.25rem;
+  }
+  
+  .hero-subtitle {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .hero-tagline {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 0;
+  }
+  
+  .hero-intro {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin-bottom: 2.25rem;
+  }
+  
+  .hero-ctas {
+    display: flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  /* Profile Photo Frame (Circular) */
+  .photo-frame-circular-wrapper {
+    position: relative;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgba(34, 211, 238, 0.2); /* Cyan glow */
+    display: inline-block;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+  }
+  
+  .photo-frame-circular-wrapper:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 35px rgba(34, 211, 238, 0.35);
+  }
+  
+  .photo-frame-circular {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--primary);
+  }
+  
+  .profile-img-circular {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Social Icons and Buttons below profile */
+  .social-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  
+  .social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    transition: all var(--transition-speed) ease-in-out;
+  }
+  
+  .social-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    background: rgba(91, 141, 239, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(91, 141, 239, 0.2);
+  }
+  
+  .full-width-btn {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+  }
+  
+  .widget-header {
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .widget-title {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+  }
+  
+  .pulse-indicator {
+    width: 6px;
+    height: 6px;
+    background-color: var(--cyan);
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px var(--cyan);
+    animation: blink 2s infinite;
+  }
+  
+  @keyframes blink {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  
+  .widget-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .state-metrics {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+    padding: 0.5rem;
+  }
+
+  /* Academic Dossier Details */
+  .dossier-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  
+  .dossier-val {
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  
+  .course-chip {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    background-color: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  /* Featured Projects Card details */
+  .project-category {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--violet);
+    letter-spacing: 0.05em;
+  }
+  
+  .project-timeframe {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  
+  .project-results-list {
+    list-style-type: square;
+    padding-left: 1.1rem;
+    color: var(--text-muted);
+  }
+  
+  .tech-chip {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    background-color: rgba(91, 141, 239, 0.06);
+    border: 1px solid rgba(91, 141, 239, 0.15);
+    color: var(--primary);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  /* Skill Pills Interactivity */
+  .skill-pill-interactive {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    transition: all var(--transition-speed);
+  }
+  
+  .skill-pill-interactive:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  
+  .skill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+  
+  .quantum-dot {
+    background-color: var(--violet);
+    box-shadow: 0 0 6px var(--violet);
+  }
+  
+  .math-dot {
+    background-color: var(--cyan);
+    box-shadow: 0 0 6px var(--cyan);
+  }
+  
+  .skill-card {
+    transition: transform var(--transition-speed), border-color var(--transition-speed);
+  }
+  .skill-card:hover {
+    transform: translateY(-2px);
+  }
+</style>

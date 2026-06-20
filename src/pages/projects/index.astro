@@ -1,0 +1,321 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const allProjects = await getCollection('projects');
+allProjects.sort((a, b) => (a.data.order || 99) - (b.data.order || 99));
+
+// Extract unique categories
+const categories = ["All", ...new Set(allProjects.map(p => p.data.category))];
+---
+
+<Layout title="Projects Archive" currentPath="/projects" description="Detailed list and case studies of quantum computing, science communication, and optimization software projects.">
+  <section class="section reveal">
+    <div class="container">
+      <span class="label-mono">Project Ledger // Chronological Index</span>
+      <h1 style="margin-bottom: 1rem;">Engineering Projects</h1>
+      <p style="max-width: 600px; margin-bottom: 3rem;">
+        A comprehensive log of my work in quantum software, constraint programming, and embedded hardware. Click on any project card to read the complete technical write-up, including implementation details and math models.
+      </p>
+
+      <!-- Filter Dashboard -->
+      <div class="filter-dashboard">
+        <div class="search-box-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="projectSearch" placeholder="Search projects by name, technology, or tag..." />
+        </div>
+
+        <div class="category-filters">
+          {categories.map((cat, idx) => (
+            <button class={`filter-btn ${idx === 0 ? 'active' : ''}`} data-category={cat}>
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="projects-grid" id="projectsGrid">
+        {allProjects.map((project) => (
+          <div 
+            class="card project-card active-card" 
+            data-category={project.data.category}
+            data-title={project.data.title.toLowerCase()}
+            data-summary={project.data.summary.toLowerCase()}
+            data-tagline={project.data.tagline.toLowerCase()}
+            data-tech={project.data.tech.join(',').toLowerCase()}
+          >
+            <div class="project-card-header">
+              <span class="project-category">{project.data.category}</span>
+              <span class="project-timeframe">{project.data.timeframe}</span>
+            </div>
+            
+            <h3 class="project-title" style="margin-bottom: 0.5rem; font-size: 1.4rem;">{project.data.title}</h3>
+            
+            <p class="project-tagline" style="font-style: italic; font-size: 0.9rem; color: var(--cyan); margin-bottom: 0.75rem;">
+              {project.data.tagline}
+            </p>
+            
+            {project.data.summary && (
+              <p class="project-summary" style="font-size: 0.95rem; margin-bottom: 1.25rem;">
+                {project.data.summary}
+              </p>
+            )}
+
+            {project.data.keyResults && (
+              <div style="margin-bottom: 1.25rem;">
+                <span class="label-mono" style="font-size: 0.65rem; color: var(--text-secondary);">Key Achievements / Scope:</span>
+                <ul class="project-results-list">
+                  {project.data.keyResults.map((res) => (
+                    <li style="font-size: 0.85rem; margin-bottom: 0.25rem; color: var(--text-primary);">{res}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div class="project-card-footer">
+              <div class="tech-chips" style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem;">
+                {project.data.tech.map((t) => (
+                  <span class="tech-chip">{t}</span>
+                ))}
+              </div>
+              
+              <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 1rem; width: 100%;">
+                <span class="project-role" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);">
+                  Role: {project.data.role}
+                </span>
+                <a href={`/blog/${project.id}`} class="project-link" style="font-size: 0.95rem; display: flex; align-items: center; gap: 0.25rem; font-weight: 600;">
+                  Read write-up
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12,5 19,12 12,19"></polyline></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted); margin-bottom: 1rem;"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+        <h3>No projects match your filter.</h3>
+        <p>Try searching for a different keyword or resetting the category filter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive filtering script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('projectSearch') as HTMLInputElement;
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.project-card') as NodeListOf<HTMLDivElement>;
+      const emptyState = document.getElementById('emptyState') as HTMLDivElement;
+      
+      let activeCategory = "All";
+      let searchQuery = "";
+
+      function filterProjects() {
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          const title = card.getAttribute('data-title') || "";
+          const summary = card.getAttribute('data-summary') || "";
+          const tagline = card.getAttribute('data-tagline') || "";
+          const tech = card.getAttribute('data-tech') || "";
+          
+          const matchesCategory = activeCategory === "All" || category === activeCategory;
+          const matchesSearch = searchQuery === "" || 
+            title.includes(searchQuery) || 
+            summary.includes(searchQuery) || 
+            tagline.includes(searchQuery) || 
+            tech.includes(searchQuery);
+
+          if (matchesCategory && matchesSearch) {
+            card.style.display = "flex";
+            card.classList.add('active-card');
+            visibleCount++;
+          } else {
+            card.style.display = "none";
+            card.classList.remove('active-card');
+          }
+        });
+
+        if (visibleCount === 0) {
+          emptyState.style.display = "flex";
+        } else {
+          emptyState.style.display = "none";
+        }
+      }
+
+      // Search input listener
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          searchQuery = (e.target as HTMLInputElement).value.toLowerCase().trim();
+          filterProjects();
+        });
+      }
+
+      // Filter button listener
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCategory = btn.getAttribute('data-category') || "All";
+          filterProjects();
+        });
+      });
+    });
+  </script>
+</Layout>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  
+  .project-card-footer {
+    margin-top: auto;
+  }
+
+  .project-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .project-category {
+    font-family: var(--font-mono);
+    color: var(--violet);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .project-timeframe {
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .project-results-list {
+    list-style-type: square;
+    padding-left: 1.1rem;
+    color: var(--text-muted);
+  }
+
+  .tech-chip {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    background-color: rgba(91, 141, 239, 0.06);
+    border: 1px solid rgba(91, 141, 239, 0.15);
+    color: var(--primary);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  /* Filters */
+  .filter-dashboard {
+    background-color: rgba(16, 20, 38, 0.3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .search-box-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-muted);
+  }
+
+  #projectSearch {
+    width: 100%;
+    background-color: rgba(7, 9, 19, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    transition: border-color var(--transition-speed);
+  }
+
+  #projectSearch:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary-glow);
+  }
+
+  .category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .filter-btn {
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+  }
+
+  .filter-btn:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+  }
+
+  .filter-btn.active {
+    background-color: var(--primary-glow);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 0 0 10px var(--primary-glow);
+  }
+
+  /* Empty State */
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    text-align: center;
+  }
+  
+  .empty-state h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+  }
+
+  @media (max-width: 768px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
