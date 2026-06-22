@@ -1,19 +1,17 @@
 ---
-title: "Quantum Computing Zone"
-tagline: "Leading a hands-on quantum computing exhibition for 15,000+ visitors"
-category: "Quantum Computing / Science Outreach"
-tech: ["Qiskit", "Flutter", "ESP32", "IBM Quantum"]
-timeframe: "Sep 2025 – Dec 2025"
-role: "Lead / Project Coordinator"
+title: "Quantum Computer Model"
+tagline: "Interactive public outreach model for quantum computing principles"
+category: "Quantum Computing / Interactive Demo"
+tech: ["IBM Quantum Platform", "Flutter", "Bloch Sphere", "Bell States", "Superdense Coding"]
+timeframe: "Completed"
+role: "Project Lead"
 link: "https://www.linkedin.com/posts/keshika-s-dulanjith_quantumcomputing-computerengineering-quantumphysics-ugcPost-7414975269226332160-hD-D/"
-summary: ""
+summary: "Led a public outreach exhibit demonstrating quantum computing principles using analogies, IBM Quantum Platform concepts, physical experiments, and a mobile-controlled Bloch sphere model."
 keyResults:
-  - "Engaged and educated 15,000+ visitors, including school students and the general public"
-  - "Designed a dome-like steel structure to create a dark, experiment-focused environment"
-  - "Qubit Superposition"
-  - "Double-Slit & Single-Slit Experiments"
-  - "Bloch Sphere & Quantum Gates"
-  - "Entanglement & Quantum Computing Demo"
+  - "Designed an interactive bulb-analogy demo illustrating qubit superposition and measurement collapse"
+  - "Built double-slit and single-slit experiment setups visualizing wave-particle duality and quantum interference"
+  - "Developed a physical Bloch sphere model paired with a mobile app for real-time control of alpha and beta state coefficients and quantum gates"
+  - "Created an entanglement demo using Bell-state analogies, an IBM-style quantum computer model, and a superdense coding simulation"
 featured: true
 order: 1
 ---

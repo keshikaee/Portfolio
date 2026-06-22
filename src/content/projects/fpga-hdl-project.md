@@ -1,15 +1,17 @@
 ---
-title: "FPGA HDL Project"
-tagline: "Details coming soon"
-category: "Digital Electronics / HDL"
-tech: ["Verilog", "FPGA", "ModelSim", "Quartus"]
-timeframe: "2025"
-role: "HDL Designer"
-summary: "A hardware description language design implemented on an FPGA. Full project scope, logic optimization, and hardware verification metrics coming soon."
+title: "Hardware-Accelerated BNN on FPGA"
+tagline: "Binarized neural network accelerator on Nexys A7 FPGA"
+category: "FPGA / Machine Learning Acceleration"
+tech: ["Nexys A7 FPGA", "Verilog", "PyTorch", "XNOR", "Popcount", "UART"]
+timeframe: "Ongoing"
+role: "FPGA / ML Contributor"
+summary: "Contributed to a Binarized Neural Network accelerator on a Nexys A7 FPGA, trained in PyTorch and implemented through a custom XNOR/Popcount pipeline in Verilog."
 keyResults:
-  - "Details coming soon"
+  - "Implemented FPGA acceleration for handwritten digit classification"
+  - "Achieved classification in approximately 4 microseconds, bypassing traditional CPU overhead"
+  - "Built a real-time web dashboard to interact with the board via UART"
 featured: true
-order: 4
+order: 3
 ---
 
 ## Project Overview

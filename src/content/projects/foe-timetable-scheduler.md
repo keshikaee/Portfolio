@@ -1,16 +1,18 @@
 ---
-title: "Faculty Timetable Scheduling System"
-tagline: "AI/optimization-based timetable scheduler for the Faculty of Engineering"
-category: "Software Engineering / Optimization"
-tech: ["Spring Boot", "Angular", "MySQL", "Python", "OR-Tools"]
-timeframe: "Semester 5–6 (Ongoing)"
+title: "AI and Optimization-Based Timetable Scheduler"
+tagline: "Automated timetable generation for six engineering batches"
+category: "AI / Optimization / Full-Stack"
+tech: ["Python", "Google OR-Tools", "Spring Boot", "Angular", "MySQL", "AI/ML"]
+timeframe: "Ongoing"
 role: "Team Lead & Algorithm Designer"
 link: ""
-summary: "Led a 4-person team building an AI and optimization-based timetable scheduling system for the Faculty of Engineering, University of Ruhuna, with Dr. Prabhath as the academic client. Formulated the scheduling problem as a constraint satisfaction / integer linear programming problem and implemented the solver using Google OR-Tools."
+summary: "Leading a 4-person team to automate timetable generation for 6 engineering batches at the Faculty of Engineering, University of Ruhuna, replacing a manual process prone to scheduling conflicts."
 keyResults:
-  - "Formulated the timetable scheduling problem as an ILP/CSP model with a binary decision variable, 9 hard constraints, and 5 soft constraints forming the optimization objective, grounded in real faculty timetable data"
-  - "Structured the system across 6 development sprints with a clean modular repo layout (/backend, /frontend, /database, /algorithm, /docs)"
-  - "Resolved a team Git workflow issue by establishing branch protection rules after a direct-to-main commit incident"
+  - "Formulated the problem as a Constraint Satisfaction / Integer Linear Program with binary decision variables across 9 hard constraints and 5 soft constraints"
+  - "Implementing the optimization engine in Python using Google OR-Tools CP-SAT solver to generate conflict-free timetables"
+  - "Integrating an AI/ML component to improve scheduling efficiency and accuracy"
+  - "Designing a modular architecture separating the optimization engine from a Spring Boot backend, Angular frontend, and MySQL database"
+  - "Currently finalizing development ahead of full deployment for faculty-wide use"
 featured: true
 order: 2
 ---

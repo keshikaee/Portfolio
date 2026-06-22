@@ -1,15 +1,17 @@
 ---
-title: "Smart Water Tank"
-tagline: "Details coming soon"
-category: "Embedded Systems / IoT"
-tech: ["Arduino", "C++", "Sensors", "IoT"]
-timeframe: "2025"
-role: "Lead Developer"
-summary: "An automated smart water tank monitoring and control system. Full description, architecture details, and circuit diagrams coming soon."
+title: "Plug-and-Play Smart Water Monitoring System"
+tagline: "Retrofittable IoT monitoring system for existing water tanks"
+category: "IoT / Embedded Systems / Mobile App"
+tech: ["ESP32", "Python", "Firebase", "Flutter", "Sensors", "IoT"]
+timeframe: "Completed"
+role: "Team Lead"
+summary: "Led a team building an IoT system that upgrades any existing water tank into a smart, retrofittable monitoring solution with live water quality tracking and automated alerts."
 keyResults:
-  - "Details coming soon"
+  - "Implemented real-time monitoring of pH, TDS, turbidity, and water level using a modular sensor box"
+  - "Built an Android application in Flutter for live water quality monitoring, automated controls, and mobile alerts"
+  - "Used ESP32, Python, and Firebase for the embedded-to-cloud data pipeline"
 featured: true
-order: 3
+order: 4
 ---
 
 ## Project Overview
