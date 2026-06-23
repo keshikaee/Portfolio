@@ -1,5 +1,5 @@
 ---
-title: "Quantum Computer Model"
+title: "Quantum Computer Mini Zone"
 tagline: "Bringing quantum computing to 15,000+ visitors through six hands-on exhibits at Rextro 2025"
 category: "Quantum Computing / Interactive Demo"
 tech: ["IBM Quantum Platform", "Qiskit", "Flutter", "ESP32"]
