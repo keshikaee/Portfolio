@@ -194,15 +194,15 @@ const skills = {
 
       <div class="project-showcase-grid reveal-item" style="--reveal-order: 1;">
         {projects.map((project, index) => (
-          <article class="project-showcase-item reveal-item" style={`--reveal-order: ${index + 1};`}>
+          <a href={`/blog/${project.id}`} class="project-showcase-item reveal-item" style={`--reveal-order: ${index + 1};`}>
             <div class="project-showcase-top">
               <span class="project-number">{String(index + 1).padStart(2, '0')}</span>
-              <a href={`/blog/${project.id}`} class="project-icon-link" aria-label={`View ${project.data.title}`}>
+              <span class="project-icon-link" aria-label={`View ${project.data.title}`}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M7 17 17 7"></path>
                   <path d="M7 7h10v10"></path>
                 </svg>
-              </a>
+              </span>
             </div>
 
             <h3>{project.data.title}</h3>
@@ -216,7 +216,7 @@ const skills = {
                 <span>{tech}</span>
               ))}
             </div>
-          </article>
+          </a>
         ))}
       </div>
     </div>
@@ -780,6 +780,16 @@ const skills = {
       rgba(3, 7, 4, 0.68);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
     transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .project-showcase-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(6, 182, 212, 0.32);
+    background:
+      radial-gradient(circle at 0% 0%, rgba(6, 182, 212, 0.09), transparent 34%),
+      rgba(3, 7, 4, 0.78);
   }
 
   .project-showcase-item:hover {
@@ -816,12 +826,7 @@ const skills = {
     color: var(--text-secondary);
     background: rgba(255, 255, 255, 0.03);
     flex: 0 0 auto;
-  }
-
-  .project-icon-link:hover {
-    color: var(--cyan);
-    border-color: rgba(6, 182, 212, 0.35);
-    background: rgba(6, 182, 212, 0.08);
+    pointer-events: none;
   }
 
   .project-showcase-item h3 {

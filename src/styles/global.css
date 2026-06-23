@@ -557,7 +557,7 @@ nav {
 .accent-serif {
   font-family: var(--font-serif);
   font-style: italic;
-  color: #fbbf24;
+  color: var(--cyan);
   letter-spacing: -0.04em;
 }
 
