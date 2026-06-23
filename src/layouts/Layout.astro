@@ -358,6 +358,41 @@ const cleanPath = currentPath.replace(/\/$/, "");
         const revealElements = document.querySelectorAll('.reveal');
         revealElements.forEach((el) => observer.observe(el));
       });
+
+      // ===== 3. HEADER SHOW ONLY AT TOP =====
+      (function() {
+        const header = document.querySelector('.writeup-header');
+        if (!header) return;
+        
+        let ticking = false;
+        
+        function updateHeader() {
+          const currentScrollY = window.scrollY;
+          
+          // Only show header when at the top of the page
+          if (currentScrollY > 100) {
+            header.style.transform = 'translateY(-100%)';
+          } else {
+            header.style.transform = 'translateY(0)';
+          }
+          
+          // Add scrolled class for compact styling when near top
+          if (currentScrollY > 50) {
+            header.classList.add('scrolled');
+          } else {
+            header.classList.remove('scrolled');
+          }
+          
+          ticking = false;
+        }
+        
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(updateHeader);
+            ticking = true;
+          }
+        }, { passive: true });
+      })();
     </script>
   </body>
 </html>
